@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz C/C++</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .quiz-container {
+            background-color: #fff;
+            padding: 20px 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+            max-width: 600px;
+            width: 100%;
+        }
+        h2 {
+            margin-bottom: 20px;
+        }
+        .question {
+            margin-bottom: 15px;
+        }
+        .options button {
+            display: block;
+            margin: 5px 0;
+            padding: 10px;
+            width: 100%;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .options button.correct {
+            background-color: #4CAF50;
+            color: white;
+        }
+        .options button.wrong {
+            background-color: #f44336;
+            color: white;
+        }
+        .next-btn {
+            margin-top: 15px;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            background-color: #2196F3;
+            color: white;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <h2>Quiz C/C++</h2>
+    <div id="quiz"></div>
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+const quizData = [
+    { question: "1. Care este tipul de date corect pentru un număr întreg în C?", options: ["int", "float", "char", "double"], answer: "int" },
+    { question: "2. Ce instrucțiune este folosită pentru a afișa text pe ecran în C?", options: ["printf()", "scanf()", "cout", "cin"], answer: "printf()" },
+    { question: "3. Care este tipul de date pentru un caracter?", options: ["int", "char", "float", "double"], answer: "char" },
+    { question: "4. Care este sintaxa corectă pentru comentarii pe o singură linie în C/C++?", options: ["// comentariu", "/* comentariu */", "# comentariu", "<!-- comentariu -->"], answer: "// comentariu" },
+    { question: "5. Care dintre următoarele este o buclă în C++?", options: ["for", "if", "switch", "break"], answer: "for" }
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+function loadQuestion() {
+    const quizDiv = document.getElementById('quiz');
+    quizDiv.innerHTML = '';
+    if(currentQuestion < quizData.length) {
+        const q = quizData[currentQuestion];
+        const questionEl = document.createElement('div');
+        questionEl.classList.add('question');
+        questionEl.innerText = q.question;
+        quizDiv.appendChild(questionEl);
+
+        const optionsDiv = document.createElement('div');
+        optionsDiv.classList.add('options');
+
+        q.options.forEach(option => {
+            const btn = document.createElement('button');
+            btn.innerText = option;
+            btn.addEventListener('click', () => selectAnswer(btn, q.answer));
+            optionsDiv.appendChild(btn);
+        });
+
+        quizDiv.appendChild(optionsDiv);
+    } else {
+        document.getElementById('result').innerText = `Ai răspuns corect la ${score} din ${quizData.length} întrebări.`;
+    }
+}
+
+function selectAnswer(button, correctAnswer) {
+    const buttons = button.parentElement.querySelectorAll('button');
+
+    buttons.forEach(btn => {
+        btn.disabled = true;
+        if(btn.innerText === correctAnswer) {
+            btn.classList.add('correct');
+        } else if(btn !== button) {
+            btn.classList.remove('wrong');
+        }
+    });
+
+    if(button.innerText !== correctAnswer) {
+        button.classList.add('wrong');
+    } else {
+        score++;
+    }
+
+    // Buton pentru a trece la următoarea întrebare
+    const nextBtn = document.createElement('button');
+    nextBtn.innerText = 'Următoarea întrebare';
+    nextBtn.classList.add('next-btn');
+    nextBtn.addEventListener('click', () => {
+        currentQuestion++;
+        loadQuestion();
+    });
+    document.getElementById('quiz').appendChild(nextBtn);
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
